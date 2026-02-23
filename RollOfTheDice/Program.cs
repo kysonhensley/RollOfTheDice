@@ -1,11 +1,11 @@
 ﻿namespace RollOfTheDice
 {
-    
+
     /*
     TODO: [] create a display for the dice rolls results
     TODO: [] Create an accumulating method to add results while dice is being rolled multiple times
     TODO: [x] Create a Method to generate two random numbers between 1 and 6 which will be used to decide the dice roll result
-    TODO: [] Create a array that will hold all of the possible results of the dice rolls 
+    TODO: [x] Create a array that will hold all of the possible results of the dice rolls 
     TODO: [] Create a way for the user to re-roll the dice 
     TODO: [] Create a way for the user to exit the program
     TODO: [] Create a way for the user to see the history of their rolls
@@ -37,5 +37,20 @@
         {
 
         }
+
+        static void RollDice1000Times()
+        {
+            //declare int variable to store the result of the dice rolls from the RandomNumberGenerator method
+            int rollResult = 0;
+            //for loop which will call the RandomNumberGenerator method 1000 times 
+            for (int i = 0; i < 1000; i++)
+            {
+                //rollResult variable value is set to the result of the RandomNumberGenerator method
+                rollResult = RandomNumberGenerator();
+                //the variable rollResult is used so every value it gets assigned for each loop in the for loop it adds 1 to the KeepResultCount array
+                KeepResultCount[rollResult]++;
+            }
+        }
+
     }
 }
