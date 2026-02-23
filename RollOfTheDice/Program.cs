@@ -1,13 +1,15 @@
-﻿namespace RollOfTheDice
+﻿using System.Reflection.Metadata.Ecma335;
+
+namespace RollOfTheDice
 {
 
     /*
-    TODO: [] create a display for the dice rolls results
+    TODO: [x] create a display for the dice rolls results
     TODO: [x] Create an accumulating method to add results while dice is being rolled multiple times
     TODO: [x] Create a Method to generate two random numbers between 1 and 6 which will be used to decide the dice roll result
     TODO: [x] Create a array that will hold all of the possible results of the dice rolls 
-    TODO: [] Create a way for the user to re-roll the dice 
-    TODO: [] Create a way for the user to exit the program
+    TODO: [x] Create a way for the user to re-roll the dice 
+    TODO: [x] Create a way for the user to exit the program
     TODO: [] Create a way for the user to see the history of their rolls
     */
 
@@ -15,7 +17,37 @@
     {
         static void Main(string[] args)
         {
-            DisplayResults();
+            string userInput = "";
+            int userChoice = 0;
+            // "Center" the title
+            string title = "Roll Of The Dice";
+            Console.WriteLine($"                          {title}");
+
+
+            //while loop to run program until user decides to quit
+            while (userChoice != 3)
+            {
+                Console.WriteLine("Enter 1. To Roll Dice or 2. to quit.");
+                userInput = Console.ReadLine();
+                userChoice = int.Parse(userInput);
+
+                //if statement that compares userInput 
+                if (userChoice == 1)
+                {
+                    RollDice1000Times();
+                    DisplayResults();
+                }
+                else if (userChoice == 2)
+                {
+                    //if user inputs 2 this pulls out of while loop and goes directly to next line of code which is the pause
+                    break;
+                }
+                else
+                {
+                    Console.WriteLine("Invalid choice. Please enter a 1 or a 2");
+                }
+                Console.WriteLine();
+            }
             //pause
             Console.Read();
         }
@@ -35,8 +67,37 @@
         //Method to create a display for the results
         static void DisplayResults()
         {
-            Console.WriteLine("Roll Of The Dice".PadLeft(40));
-            Console.WriteLine("2 3 4 5 6 7 8 9 10 11 12");
+            // Create Header row
+            string header = "|";
+            for (int i = 2; i <= 12; i++)
+            {
+                header += $" {i,3} |";
+            }
+
+            // add dashed line
+            for (int i = 0; i < header.Length; i++)
+            {
+                Console.Write("-");
+            }
+            Console.WriteLine();
+
+            // add header
+            Console.WriteLine(header);
+
+            // add dashed line
+            for (int i = 0; i < header.Length; i++)
+            {
+                Console.Write("-");
+            }
+            Console.WriteLine();
+
+            // display data
+            Console.Write("|");
+            for (int i = 2; i <= 12; i++)
+            {
+                Console.Write($" {KeepResultCount[i],3} |");
+            }
+            Console.WriteLine();
         }
 
         static void RollDice1000Times()
