@@ -4,7 +4,7 @@
     /*
     TODO: [] create a display for the dice rolls results
     TODO: [] Create an accumulating method to add results while dice is being rolled multiple times
-    TODO: [] Create a Method to generate a random number between 1 and 12 which will be used to decide the dice roll result
+    TODO: [] Create a Method to generate a random number between 2 and 12 which will be used to decide the dice roll result
     TODO: [] Create a array that will hold all of the possible results of the dice rolls 
     TODO: [] Create a way for the user to re-roll the dice 
     TODO: [] Create a way for the user to exit the program
