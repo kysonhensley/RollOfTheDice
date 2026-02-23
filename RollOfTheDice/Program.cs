@@ -20,9 +20,18 @@
             Console.Read();
         }
 
+        //Method to generate two random numbers between 1 and 6 which will be added together to decide the dice roll result 
         static int RandomNumberGenerator()
         {
+            //creates a random number generator object
             Random random = new Random();
+            //This returns the sum of two random numbers between 1 and 6 which represents the result of rolling two dice
+            return random.Next(1, 7) + random.Next(1, 7);
+        }
+
+        //Method to create a display for the results
+        static void DisplayResults()
+        {
 
         }
     }
