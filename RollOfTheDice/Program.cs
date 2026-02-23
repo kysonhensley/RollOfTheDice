@@ -3,7 +3,7 @@
 
     /*
     TODO: [] create a display for the dice rolls results
-    TODO: [] Create an accumulating method to add results while dice is being rolled multiple times
+    TODO: [x] Create an accumulating method to add results while dice is being rolled multiple times
     TODO: [x] Create a Method to generate two random numbers between 1 and 6 which will be used to decide the dice roll result
     TODO: [x] Create a array that will hold all of the possible results of the dice rolls 
     TODO: [] Create a way for the user to re-roll the dice 
@@ -15,7 +15,7 @@
     {
         static void Main(string[] args)
         {
-
+            DisplayResults();
             //pause
             Console.Read();
         }
@@ -35,7 +35,8 @@
         //Method to create a display for the results
         static void DisplayResults()
         {
-
+            Console.WriteLine("Roll Of The Dice".PadLeft(40));
+            Console.WriteLine("2 3 4 5 6 7 8 9 10 11 12");
         }
 
         static void RollDice1000Times()
