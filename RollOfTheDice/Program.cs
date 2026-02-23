@@ -1,4 +1,10 @@
-﻿using System.Reflection.Metadata.Ecma335;
+﻿//Kyson Hensley
+//RCET2265
+//Spring 2026
+//RollOfTheDice Program
+//https://github.com/kysonhensley/RollOfTheDice.git
+
+using System.Reflection.Metadata.Ecma335;
 
 namespace RollOfTheDice
 {
